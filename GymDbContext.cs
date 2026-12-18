@@ -21,6 +21,6 @@ namespace GymManagementSystem
 
         public DbSet<MemberShip> MemberShips { get; set; } = default!;
 
-        public DbSet<Plan> Plan { get; set; } = default!;
+        public DbSet<Plan> Plans { get; set; } = default!;
     }
 }

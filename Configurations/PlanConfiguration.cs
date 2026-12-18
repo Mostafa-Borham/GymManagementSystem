@@ -8,6 +8,9 @@ namespace GymManagementSystem.Configurations
     {
         public void Configure(EntityTypeBuilder<Plan> builder)
         {
+            builder.Property(x => x.Name).HasColumnType("varchar").HasMaxLength(50);
+            builder.Property(x => x.Price).HasColumnType("decimal(18,2)");
+            builder.Property(x => x.Description).HasColumnType("varchar").HasMaxLength(200);
             builder.Property(x => x.CreatedAt).HasDefaultValueSql("GETDATE()");
             builder.ToTable(t =>
             {
