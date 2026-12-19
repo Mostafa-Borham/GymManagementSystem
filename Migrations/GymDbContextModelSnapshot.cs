@@ -147,7 +147,8 @@ namespace GymManagementSystem.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar");
 
                     b.Property<int>("DurationDays")
                         .HasColumnType("int");
@@ -157,7 +158,8 @@ namespace GymManagementSystem.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
@@ -167,7 +169,7 @@ namespace GymManagementSystem.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plan", t =>
+                    b.ToTable("Plans", null, t =>
                         {
                             t.HasCheckConstraint("CK_Plan_Duration", "DurationDays BETWEEN 1 AND 365");
                         });
