@@ -1,4 +1,23 @@
-@model IEnumerable<Plan>
+@model IEnumerable<PlanViewModel>
+
+@{
+    ViewData["Title"] = "Plans";
+}
+@if (TempData["ErrorMessage"] != null || TempData["SuccessMessage"] != null)
+{
+    <div class="toasts" role="status" aria-live="polite">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            // if SuccessMessage is not null
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>SuccessMessage</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            // if ErrorMessage is not null
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>ErrorMessage</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+    </div>
+}
 
                     <div class="page-head">
                         <div>

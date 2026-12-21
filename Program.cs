@@ -1,5 +1,7 @@
 using GymManagementSystem.Repositories.Clases;
 using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem.Services.Implementations;
+using GymManagementSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -20,6 +22,14 @@ namespace GymManagementSystem
             });
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+            builder.Services.AddScoped<IMemberShipRepository, MembershipRepository>();
+            
+            builder.Services.AddScoped<IPlanService, PlanService>();
+
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 
