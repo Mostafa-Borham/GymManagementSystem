@@ -1,0 +1,28 @@
+﻿using GymManagementSystem.Entities;
+using GymManagementSystem.Services.Interfaces;
+using GymManagementSystem.ViewModels.Member;
+
+namespace GymManagementSystem.Services.Implementations
+{
+    public class MemberService : IMemberService
+    {
+        private readonly IMemberRepository _memberRepository;
+
+        public MemberService(IMemberRepository memberRepository)
+        {
+            _memberRepository = memberRepository;
+        }
+        public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
+        {
+            var members = await _memberRepository.GetAll(ct);
+            return members.Select(m => new MemberViewModel
+            {
+                Id = m.Id,
+                Name = m.Name,
+                Email = m.Email,
+                PhoneNumber = m.Phone,
+                Gender = m.Gender.ToString()
+            });
+        }
+    }
+}
